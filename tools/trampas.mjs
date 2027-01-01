@@ -32,6 +32,8 @@ const m = JSON.parse(lee(nombre));
 const rutas = [...(m.esmodules ?? []), ...(m.scripts ?? []), ...(m.styles ?? []).map(s => s.src ?? s), ...(m.languages ?? []).map(l => l.path)];
 for (const r of rutas) if (!hay(r)) avisos.push(`${nombre}: «${r}» no existe en el repositorio (vale solo si se genera al publicar)`);
 if (!(m.languages ?? []).some(l => l.lang === "es")) errores.push(`${nombre}: no declara el español`);
+for (const [k, r] of [["background", m.background], ...(m.media ?? []).map(x => ["media", x.url ?? x.thumbnail])])
+  if (r && !/^(systems|modules|worlds)\/|^https?:|^\//.test(r) && hay(r)) avisos.push(`${nombre}: ${k} «${r}» es relativa; Foundry la busca desde la raíz y sale rota. Escribe systems/${m.id}/${r}`);
 const zip = m.download?.split("/").pop();
 if (zip && zip !== `${m.id}.zip` && !/^(system|module)\.zip$/.test(zip)) avisos.push(`${nombre}: download apunta a «${zip}» y el id es «${m.id}»: ¿copiado de otro proyecto?`);
 for (const f of ["tools/version.mjs", "tools/montar.mjs", ".github/workflows/release.yml"].filter(hay))
@@ -66,6 +68,24 @@ if (claves.es) {
   busca(vistas, /\{\{\{?\s*localize\s+["']([\w.-]+)["']/g, usa);
 }
 
+/* ---- Texto fijo: todo lo visible pasa por lang/es.json ---- */
+if (!(m.languages ?? []).some(l => l.lang === "en")) avisos.push(`${nombre}: sin idioma «en». Foundry recurre al inglés cuando falta el idioma del usuario y enseñaría las claves: declara «en» apuntando a lang/es.json mientras no haya traducción`);
+const letra = /[A-Za-zÁÉÍÓÚÜáéíóúüÑñ¿¡]{2,}/;
+for (const f of vistas) {
+  const t = lee(f).replace(/\{\{!--[\s\S]*?--\}\}|\{\{![\s\S]*?\}\}|<!--[\s\S]*?-->/g, c => c.replace(/[^\n]/g, " ")).replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, c => c.replace(/[^\n]/g, " ")).replace(/\{\{[\s\S]*?\}\}/g, c => c.replace(/[^\n]/g, "\u0000"));
+  const fijos = [];
+  for (const x of t.matchAll(/>([^<>]+)</g)) if (letra.test(x[1].replace(/&\w+;/g, "")) && !visto(lee(f), x.index)) fijos.push([linea(t, x.index), x[1].replace(/\u0000+/g, "…").trim()]);
+  for (const x of t.matchAll(/\s(?:title|placeholder|aria-label|data-tooltip|alt|label)="([^"]*)"/g)) if (letra.test(x[1].replace(/\u0000/g, "")) && !visto(lee(f), x.index)) fijos.push([linea(t, x.index), x[1].replace(/\u0000+/g, "…")]);
+  if (fijos.length) { fijos.sort((a, b) => a[0] - b[0]); avisos.push(`${f}: ${fijos.length} textos fijos sin {{localize}}, el primero en la línea ${fijos[0][0]}: «${fijos[0][1].slice(0, 50)}»`); }
+}
+for (const f of codigo) {
+  const t = lee(f), fijos = [];
+  const re = /(?:notifications\.(?:info|warn|error)\(\s*|\b(?:label|title|hint|name|content|placeholder|flavor|tooltip)\s*:\s*)(["'`])((?:(?!\1)[^\\\n]|\\.)*)\1/g;
+  const datos = /registraDatos\(/.test(t);   // sus constantes se traducen en i18nInit
+  for (const x of t.matchAll(re)) { if (datos && !/notifications/.test(x[0])) continue; const c = x[2].replace(/\$\{[^}]*\}/g, ""); if (/[áéíóúñ¿¡]/i.test(c) || (/\s/.test(c.trim()) && /\b(el|la|los|las|de|del|un|una|no|se|con|para|por|en|que|y|al|tu|su|sin)\b/i.test(c))) if (!visto(t, x.index)) fijos.push([linea(t, x.index), x[2]]); }
+  if (fijos.length) avisos.push(`${f}: ${fijos.length} textos visibles fijos en el código, el primero en la línea ${fijos[0][0]}: «${fijos[0][1].slice(0, 50)}». Pásalos por game.i18n (t() de module/i18n.mjs)`);
+}
+
 /* ---- Trampas de Foundry ---- */
 const v14 = Number(String(m.compatibility?.verified ?? 0).split(".")[0]) >= 14;
 busca([...codigo, ...vistas], /<[^<>]*\bdata-action=["']tab["'][^<>]*>/g, (f, n, x) => { if (!/data-group/.test(x[0])) errores.push(`${f}:${n}: data-action="tab" sin data-group; Foundry reserva esa acción`); });
@@ -81,6 +101,27 @@ busca(codigo, /class\s+\w+\s+extends\s+([^{]*(?:App|Sheet|Panel|Dialog|Ventana|H
   const i = x.index + x[0].length, sig = t.slice(i).search(/\n\}/), cuerpo = t.slice(i, sig < 0 ? undefined : i + sig);
   for (const y of cuerpo.matchAll(/^(?: {2}|\t)(?:async |get |set )?(\w+)(?:\([^)]*\)\s*\{| = )/gm)) if (PISADOS.has(y[1]) && !visto(t, i + y.index + 1)) errores.push(`${f}:${linea(t, i + y.index + 1)}: «${y[1]}» pisa un miembro de ApplicationV2 y la ventana puede no abrirse en Foundry 14`);
 });
+
+/* Formularios y datos: fallos que hacen perder lo que se escribe */
+// El mismo name dos veces: el formulario junta los valores en una lista, la validación la rechaza y se pierde todo el envío.
+const porCarpeta = new Map();
+for (const f of vistas) {
+  const t = lee(f), dir = path.dirname(f);
+  for (const x of t.matchAll(/\bname=["']((?:system|flags)\.[\w.]+)["']/g)) {
+    if (visto(t, x.index)) continue;
+    const mapa = porCarpeta.get(dir) ?? new Map(); porCarpeta.set(dir, mapa);
+    mapa.set(x[1], [...(mapa.get(x[1]) ?? []), `${f}:${linea(t, x.index)}`]);
+  }
+}
+const repes = [...porCarpeta.values()].flatMap(mp => [...mp].filter(([, l]) => l.length > 1));
+const reduce = /_processFormData[\s\S]{0,400}?(Array\.isArray|unificar|repetid)/.test(todo);
+if (repes.length && !reduce) avisos.push(`el mismo campo aparece dos veces en las plantillas de una ventana (${repes.slice(0, 3).map(([k, l]) => `${k} en ${l.join(" y ")}`).join("; ")}). Si están en la misma hoja, el envío llega como lista, no valida y no se guarda nada: deja uno o redúcelo en _processFormData`);
+// getRollData sobre el propio system
+busca(codigo, /getRollData\(\)\s*\{([\s\S]{0,300}?)\n\s{0,4}\}/g, (f, n, x) => {
+  if (/super\.getRollData\(\)/.test(x[1]) && /mergeObject\(|Object\.assign\(|\.\w+\s*=/.test(x[1]) && !/deepClone\(\s*\{\s*\.\.\./.test(x[1])) avisos.push(`${f}:${n}: getRollData mezcla sobre super.getRollData(), que es el propio system; deepClone no copia un DataModel y los datos para fórmulas acaban escritos en el actor. Usa deepClone({ ...super.getRollData() })`);
+});
+// Roll.safeEval con Math.
+for (const f of codigo) { const t = lee(f); if (/safeEval\(/.test(t) && /Math\.(floor|ceil|round|max|min|abs)|`Math\.\$\{/.test(t) && !/for\s*\(\s*const\s+\w+\s+of\s+\[[^\]]+\]\s*\)[\s\S]{0,160}safeEval/.test(t) && !visto(t, t.search(/Math\./))) avisos.push(`${f}: pasa «Math.floor» y compañía a Roll.safeEval; la 14 los rechaza (trae floor, max… propios). Evalúa sin prefijo y, si falla, con Math. para la 13`); }
 
 busca(codigo, /template:\s*[`"']([^`"']+\.(?:hbs|html))[`"'][^{}]*?scrollable:\s*\[([^\]]*)\]/g, (f, n, x) => {
   const plantilla = vistas.find(v => v.endsWith("templates/" + x[1].split("templates/").pop())); if (!plantilla) return;

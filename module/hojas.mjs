@@ -5,7 +5,8 @@ import { bajarEnfoque, crear, elegirHabilidad, subirExp } from "./creacion.mjs";
 import { empezar, terminar } from "./mesa.mjs";
 import { probar, textoEfecto } from "./pruebas.mjs";
 import { avisar, boton, confirmar, dialogo, enSimulacion, esc, pedir, secuencia, t } from "./util.mjs";
-import { unaVezCada } from "./uno-a-uno.mjs";
+import { enCola, unaVezCada } from "./uno-a-uno.mjs";
+import { delFormulario } from "./guardado.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api, { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
 const rico = (h, doc) => foundry.applications.ux.TextEditor.implementation.enrichHTML(h ?? "", { relativeTo: doc, secrets: doc.isOwner });
@@ -26,6 +27,8 @@ export function helice(nivel, alto = 780, ancho = 150) {
 }
 
 const Comun = Base => class extends HandlebarsApplicationMixin(Base) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: [ID, "ac-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
@@ -39,14 +42,17 @@ const Comun = Base => class extends HandlebarsApplicationMixin(Base) {
   /** Listas del modelo: data-lista="ruta" y data-campo="0.nombre". */
   enlazarListas() {
     for (const x of this.element.querySelectorAll("[data-campo]")) x.addEventListener("change", ev => {
-      ev.stopPropagation(); const r = x.closest("[data-lista]").dataset.lista, l = foundry.utils.getProperty(this.document.system.toObject(), r);
+      ev.stopPropagation(); const r = x.closest("[data-lista]").dataset.lista;
       const v = x.type === "checkbox" && x.dataset.valor ? null : x.type === "checkbox" ? x.checked : x.type === "number" ? Math.min(Number(x.max || 99), Math.max(Number(x.min || 0), Math.trunc(Number(x.value) || 0))) : x.value;
-      if (v === null) { const a = foundry.utils.getProperty(l, x.dataset.campo) ?? []; foundry.utils.setProperty(l, x.dataset.campo, x.checked ? [...new Set([...a, x.dataset.valor])] : a.filter(k => k !== x.dataset.valor)); } else { const p = x.dataset.campo.split("."), u = p.pop(); let d = l; for (const k of p) d = d[k]; if (p.length) d[u] = v; else l[u] = v; }
-      this.document.update({ [`system.${r}`]: l });
+      const marcada = x.checked;
+      // En fila y leyendo dentro: dos cambios seguidos en la misma lista (o un cambio y un «añadir») no se pisan.
+      return enCola(this.document.uuid, () => { const l = foundry.utils.getProperty(this.document.system.toObject(), r);
+      if (v === null) { const a = foundry.utils.getProperty(l, x.dataset.campo) ?? []; foundry.utils.setProperty(l, x.dataset.campo, marcada ? [...new Set([...a, x.dataset.valor])] : a.filter(k => k !== x.dataset.valor)); } else { const p = x.dataset.campo.split("."), u = p.pop(); let d = l; for (const k of p) d = d[k]; if (p.length) d[u] = v; else l[u] = v; }
+      return this.document.update({ [`system.${r}`]: l }); });
     });
   }
 };
-const lista = (h, ruta, f) => { const l = foundry.utils.getProperty(h.document.system.toObject(), ruta); return h.document.update({ [`system.${ruta}`]: f(l) }); };
+const lista = (h, ruta, f) => enCola(h.document.uuid, () => { const l = foundry.utils.getProperty(h.document.system.toObject(), ruta); return h.document.update({ [`system.${ruta}`]: f(l) }); });
 
 /* ---------- Descendiente y testigo ---------- */
 export class HojaPersona extends Comun(ActorSheetV2) {
