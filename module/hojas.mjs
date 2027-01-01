@@ -82,7 +82,7 @@ export class HojaPersona extends Comun(ActorSheetV2) {
     const carta = i => ({ i, id: i.id, lineas: i.system.efectos.map(textoEfecto), texto: i.system.descripcion, pagina: i.system.pagina, cura: i.system.efectos.some(e => e.tipo === "curar") });
     return Object.assign(c, {
       descendiente: d, clase: d ? "sangrado" : "sincronia", pistaN: t(d ? "Sangrado" : "Sincronia"), maestro: a.maestro, impedido: a.impedido, sec: q?.name,
-      enfoques: ENFOQUES.map(k => ({ k, n: t(`Enfoque.${k}`), img: icono(k), ...s.enfoques[k], eslabones: Array.from({ length: s.enfoques[k].valor }, (_, i) => i) })),
+      enfoques: ENFOQUES.map(k => ({ k, n: t(`Enfoque.${k}`), img: icono(k), ...s.enfoques[k], eslabones: Array.from({ length: Math.min(200, s.enfoques[k].valor) }, (_, i) => i) })),
       h: helice(p.nivel), porcentaje: PASOS[p.nivel - 1] ?? 0, dados: a.dados,
       pasos: PASOS.map((v, i) => { const e = ESPACIOS.indexOf(i + 1) + 1, hab = e ? a.de("habilidad").find(x => x.system.espacio === e) : null; return { v, i, n: i + 1, on: i < p.nivel, gastado: p.gastados[i], exp: d && i < s.exp, espacio: e, abierto: e && espacioActivo(p.nivel, e), hab: hab && carta(hab), pista: t(i < p.nivel ? (p.gastados[i] ? "Dado.gastado" : "Dado.libre") : "Dado.cerrado") }; }),
       caracteristicos: obj.filter(i => i.system.caracteristico), objetos: obj.filter(i => !i.system.caracteristico && !i.system.temporal), temporales: obj.filter(i => i.system.temporal), huecosCar: Math.max(0, 2 - obj.filter(i => i.system.caracteristico).length), huecos: Math.max(0, 4 - obj.filter(i => !i.system.caracteristico && !i.system.temporal).length),
@@ -130,7 +130,7 @@ export class HojaSecuencia extends Comun(ActorSheetV2) {
   async _prepareContext(o) {
     const c = await super._prepareContext(o), s = this.document.system;
     return Object.assign(c, { lamina: lamina(s.modo === "actual" ? "actual" : s.epoca), modos: { simulacion: t("Modo.simulacion"), actual: t("Modo.actual") }, modoN: t(`Modo.${s.modo}`), sim: s.modo === "simulacion", p: PASOS[s.sincronia - 1] ?? 0,
-      objetivos: s.objetivos.map((x, i) => ({ ...x, i, n: i + 1, estadoN: t(`Objetivo.${x.estado}N`), desafios: x.desafios.map((d, j) => ({ ...d, j, marcas: Array.from({ length: d.pruebas }, (_, k) => k < d.hechas) })), debilidades: x.debilidades.map((d, j) => ({ ...d, j, g: t(`Debilidad.${d.grave ? "grave" : "menor"}`) })) })),
+      objetivos: s.objetivos.map((x, i) => ({ ...x, i, n: i + 1, estadoN: t(`Objetivo.${x.estado}N`), desafios: x.desafios.map((d, j) => ({ ...d, j, marcas: Array.from({ length: Math.min(200, d.pruebas) }, (_, k) => k < d.hechas) })), debilidades: x.debilidades.map((d, j) => ({ ...d, j, g: t(`Debilidad.${d.grave ? "grave" : "menor"}`) })) })),
       contratiempos: s.contratiempos.map((x, i) => ({ ...x, i, g: t(`Contratiempo.${x.grave ? "grave" : "menor"}`) })) });
   }
 }
