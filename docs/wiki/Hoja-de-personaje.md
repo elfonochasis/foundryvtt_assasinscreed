@@ -1,6 +1,6 @@
 # La hoja
 
-![Hoja completa](https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/hoja.jpg)
+![Hoja completa](https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/hoja.jpg)
 
 - **Enfoques:** la cifra es la dificultad. Clic prepara la prueba; Mayús+clic tira ya; arrastrarla a la barra crea una macro. Debajo se marca el daño.
 - **Hélice:** el nivel de sangrado o sincronía. Cada nudo es un dado adicional; púlsalo para marcarlo gastado o recuperarlo. Con **Editar** se cambia el nivel pulsando el porcentaje.

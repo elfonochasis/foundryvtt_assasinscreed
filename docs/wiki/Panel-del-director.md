@@ -1,6 +1,6 @@
 # Consola del Lector
 
-![Consola](https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/panel.jpg)
+![Consola](https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/panel.jpg)
 
 Se abre con Mayús+A o desde los controles de token.
 

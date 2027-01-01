@@ -2,7 +2,7 @@
 
 Sistema no oficial, en español, para Foundry VTT. Hacen falta los manuales.
 
-![Hoja](https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/portada.jpg)
+![Hoja](https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/portada.jpg)
 
 - **Empezar:** [Instalación](Instalación.md) · [Primera partida](Primera-partida.md)
 - **Jugar:** [La hoja](Hoja-de-personaje.md) · [Crear un personaje](Crear-un-personaje.md) · [Pruebas](Tiradas-y-combate.md)

@@ -144,39 +144,39 @@
   "primaryTokenAttribute": "danos",
   "secondaryTokenAttribute": "adicionales",
   "socket": false,
-  "url": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed",
-  "manifest": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/releases/latest/download/system.json",
-  "download": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/releases/latest/download/assasinscreed.zip",
+  "url": "https://github.com/elfonochasis/foundryvtt_assasinscreed",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_assasinscreed/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_assasinscreed/releases/latest/download/assasinscreed.zip",
   "license": "LICENSE.txt",
-  "bugs": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/issues",
-  "readme": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed#readme",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_assasinscreed/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_assasinscreed#readme",
   "media": [
     {
       "type": "setup",
-      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/portada.jpg"
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/portada.jpg"
     },
     {
       "type": "cover",
-      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/portada.jpg"
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/portada.jpg"
     },
     {
       "type": "screenshot",
-      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/hoja.jpg",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/hoja.jpg",
       "caption": "Hoja de descendiente"
     },
     {
       "type": "screenshot",
-      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/testigo.jpg",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/testigo.jpg",
       "caption": "Hoja de testigo"
     },
     {
       "type": "screenshot",
-      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/chat.jpg",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/chat.jpg",
       "caption": "Tarjetas de chat"
     },
     {
       "type": "screenshot",
-      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/panel.jpg",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/panel.jpg",
       "caption": "Consola del Lector"
     }
   ]

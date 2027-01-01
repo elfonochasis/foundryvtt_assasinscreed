@@ -4,7 +4,7 @@
 
 ![Hoja de descendiente y tarjetas de chat](docs/capturas/portada.jpg)
 
-**Manifiesto:** `https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/releases/latest/download/system.json`
+**Manifiesto:** `https://github.com/elfonochasis/foundryvtt_assasinscreed/releases/latest/download/system.json`
 
 Foundry 14, compatible con la 13. Todo en español.
 
@@ -25,7 +25,7 @@ Está en [docs/wiki](docs/wiki/Home.md). Mira también las [dudas del manual](do
 
 ## Soporte y otros sistemas
 
-En la barra lateral, «Soporte y comunidad» permite informar de un error y ver el resto de sistemas. También puedes abrir una [incidencia](https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/issues).
+En la barra lateral, «Soporte y comunidad» permite informar de un error y ver el resto de sistemas. También puedes abrir una [incidencia](https://github.com/elfonochasis/foundryvtt_assasinscreed/issues).
 
 ## Licencia
 

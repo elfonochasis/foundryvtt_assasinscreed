@@ -1,6 +1,6 @@
 # Pruebas
 
-![Tarjetas](https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/chat.jpg)
+![Tarjetas](https://raw.githubusercontent.com/elfonochasis/foundryvtt_assasinscreed/main/docs/capturas/chat.jpg)
 
 1. Pulsa un enfoque, o **Prueba de reacción**.
 2. Marca los rasgos, el equipo y las cartas que encajen. La dificultad se recalcula sola.

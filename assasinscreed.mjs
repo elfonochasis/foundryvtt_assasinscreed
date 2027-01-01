@@ -9,7 +9,7 @@ import { atender, avisar, miPersonaje, t } from "./module/util.mjs";
 import { importar } from "./module/importar.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
 
-registrarSoporte({ id: ID, tipo: "system", titulo: "Assassin's Creed: El juego de rol", repo: "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed" });
+registrarSoporte({ id: ID, tipo: "system", titulo: "Assassin's Creed: El juego de rol", repo: "https://github.com/elfonochasis/foundryvtt_assasinscreed" });
 
 class MenuImportar extends foundry.applications.api.ApplicationV2 { async render() { importar(); return this; } }
 

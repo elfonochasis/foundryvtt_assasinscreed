@@ -4,7 +4,7 @@
 2. Pega este manifiesto y pulsa **Instalar**:
 
 ```
-https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/releases/latest/download/system.json
+https://github.com/elfonochasis/foundryvtt_assasinscreed/releases/latest/download/system.json
 ```
 
 3. Crea un mundo con el sistema. Funciona en Foundry 14 y es compatible con la 13.
