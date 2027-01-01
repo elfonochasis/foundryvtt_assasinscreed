@@ -1,0 +1,7 @@
+<div class="ac-campos ac-prueba">
+  <div class="ac-elige" role="radiogroup" aria-label="{{acT 'Enfoques'}}">{{#each enfoques}}<label class="{{k}} {{#if danado}}roto{{/if}}"><input type="radio" name="enfoque" value="{{k}}" {{checked sel}}><img src="{{img}}" alt=""><span>{{n}}</span><b>{{valor}}</b></label>{{/each}}</div>
+  <div class="ac-linea"><label class="ac-si"><input type="checkbox" name="reaccion" {{checked reaccion}}> {{acT "Reaccion.es"}}</label><label>{{acT "Incrementos"}}<input type="number" name="incrementos" min="0" max="9" value="{{incrementos}}"></label><p class="ac-dif">{{acT "Dificultad"}} <b>?</b> <small></small></p></div>
+  <p class="ac-aviso" {{#unless (or danado reaccion)}}hidden{{/unless}}>{{acT "Prueba.riesgo"}}</p>
+  <div class="ac-opciones">{{{cuerpo}}}</div>
+  <label>{{acT "Prueba.motivo"}}<input type="text" name="motivo" value="{{motivo}}"></label>
+</div>

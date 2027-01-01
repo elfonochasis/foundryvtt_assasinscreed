@@ -1,0 +1,506 @@
+{
+ "TYPES": {
+  "Actor": {
+   "descendiente": "Descendiente",
+   "testigo": "Testigo",
+   "pnj": "PNJ",
+   "secuencia": "Secuencia"
+  },
+  "Item": {
+   "objeto": "Objeto",
+   "habilidad": "Habilidad",
+   "fragmento": "Fragmento del Edén"
+  }
+ },
+ "AC": {
+  "Mesa": "Mesa",
+  "Retrato": "Retrato",
+  "Nombre": "Nombre",
+  "Identidad": "Identidad",
+  "Edad": "Edad",
+  "Epoca": "Marco temporal",
+  "EpocaActual": "Época actual",
+  "Maestro": "Maestro asesino",
+  "Editar": "Editar",
+  "Listo": "Listo",
+  "Elegir": "Elegir",
+  "Abrir": "Abrir",
+  "Quitar": "Quitar",
+  "Levantar": "Ya puede actuar",
+  "Impedir": "Marcar impedido",
+  "ImpedidoTexto": "No puedes hacer pruebas hasta que te ayuden o te recuperes.",
+  "Deshacer": "Deshacer",
+  "Pagina": "Página {n} del manual",
+  "O": " o ",
+  "Cantidad": "Cantidad",
+  "Anadir": "Añadir",
+  "Enfoques": "Enfoques",
+  "Dificultad": "Dificultad",
+  "Danado": "Dañado",
+  "Ileso": "Sin daño",
+  "Sangrado": "Sangrado",
+  "Sincronia": "Sincronía",
+  "Rasgos": "Rasgos",
+  "Rasgo": "Rasgo {n}",
+  "Desventaja": "Desventaja",
+  "Idiomas": "Idiomas",
+  "Inventario": "Inventario",
+  "Caracteristico": "Equipo característico",
+  "Temporal": "Temporal",
+  "ObjetoTemporal": "Objeto temporal",
+  "ObjetoTexto": "Un objeto sirve para lo que tenga sentido en la historia. Si es característico, puede convertir un Credo en enlace.",
+  "Fragmentos": "Fragmentos del Edén",
+  "Linaje": "Antepasados",
+  "LinajeVacio": "Arrastra aquí un testigo para añadirlo a tu linaje.",
+  "Notas": "Notas",
+  "NotasDJ": "Solo para quien dirige",
+  "Descripcion": "Descripción",
+  "PapelPnj": "Papel en la historia",
+  "Ubicacion": "Ubicación",
+  "Fecha": "Fecha",
+  "Objetivos": "Objetivos clave",
+  "Contratiempos": "Contratiempos",
+  "Modificadores": "Modificadores en juego",
+  "Modificador": "Modificador",
+  "Incrementos": "Incrementos",
+  "Pruebas": "Pruebas",
+  "Poderes": "Poderes",
+  "Situacion": "Situación en la que se aplica (vacío: siempre)",
+  "EfectoNuevo": "Añadir efecto",
+  "Exito": "Éxito",
+  "Fracaso": "Fracaso",
+  "Curado": "El Fragmento borra todos sus daños.",
+  "Enfoque": {
+   "accion": "Acción",
+   "sigilo": "Sigilo",
+   "ingenio": "Ingenio",
+   "social": "Social"
+  },
+  "Cara": {
+   "abstergo": "Abstergo",
+   "accion": "Acción",
+   "sigilo": "Sigilo",
+   "ingenio": "Ingenio",
+   "social": "Social",
+   "credo": "Credo"
+  },
+  "Epocas": {
+   "actual": "Época actual",
+   "monarquia": "Monarquía romana",
+   "grecia": "Grecia antigua",
+   "egipto": "Egipto ptolemaico",
+   "vikinga": "Era vikinga",
+   "bagdad": "Edad de oro de Bagdad",
+   "levante": "Levante",
+   "renacimiento": "Renacimiento italiano",
+   "ming": "Dinastía Ming",
+   "pirateria": "Edad de oro de la piratería",
+   "independencia": "Independencia americana",
+   "revolucion": "Revolución francesa",
+   "industrial": "Revolución industrial",
+   "granguerra": "Primera Guerra Mundial",
+   "segundaguerra": "Segunda Guerra Mundial"
+  },
+  "Estado": {
+   "impedido": "Impedido",
+   "desincronizado": "Desincronizado",
+   "oculto": "Oculto"
+  },
+  "Modo": {
+   "simulacion": "Simulación",
+   "actual": "Secuencia actual"
+  },
+  "Papel": {
+   "antepasado": "antepasado",
+   "eco": "eco",
+   "antepasados": "Tus antepasados",
+   "ecos": "Ecos"
+  },
+  "Nuevo": {
+   "objeto": "Objeto nuevo",
+   "habilidad": "Habilidad nueva",
+   "fragmento": "Fragmento nuevo",
+   "secuencia": "Secuencia nueva"
+  },
+  "Hoja": {
+   "persona": "Ficha de la Hélice",
+   "pnj": "Ficha de PNJ",
+   "secuencia": "Guion de secuencia",
+   "item": "Carta"
+  },
+  "Dados": {
+   "uno": "1 dado adicional",
+   "varios": "{n} dados adicionales",
+   "nada": "Sin dados adicionales"
+  },
+  "DadosCorto": {
+   "uno": "1 dado",
+   "varios": "{n} dados"
+  },
+  "Huecos": {
+   "uno": "Queda 1 hueco",
+   "varios": "Quedan {n} huecos"
+  },
+  "Dado": {
+   "gastado": "Dado gastado: pulsa para recuperarlo",
+   "libre": "Dado disponible: pulsa para marcarlo gastado",
+   "cerrado": "Nivel por alcanzar",
+   "tirar": "Dados adicionales",
+   "cuantos": "Cuántos dados adicionales"
+  },
+  "Cita": {
+   "nombre": "Cita",
+   "vacia": "Aún sin cita",
+   "usar": "Decir la cita",
+   "hecha": "Cita ya usada",
+   "suya": "Usar su cita",
+   "titulo": "Cita",
+   "texto": "Recupera 1 dado adicional gastado."
+  },
+  "DesventajaUso": {
+   "usar": "Poner en juego",
+   "hecha": "Ya usada",
+   "suya": "Usar su desventaja: {d}",
+   "sincronia": "Complica a toda la dotación. Su sincronía avanza un nivel.",
+   "sangrado": "Complica a toda la dotación. Su sangrado avanza un nivel.",
+   "maestro": "Complica a toda la dotación. Como maestro asesino, recupera 1 dado adicional."
+  },
+  "Prueba": {
+   "enfoque": "Prueba de enfoque: {n}",
+   "reaccion": "Prueba de reacción: {n}",
+   "corto": "Prueba de enfoque",
+   "boton": "Tirar {n}, dificultad {v}",
+   "pista": "Clic: preparar la prueba. Mayús+clic: tirar ya. Arrastra a la barra para crear una macro.",
+   "reaccionBoton": "Prueba de reacción",
+   "tirar": "Tirar 6 dados",
+   "motivo": "Qué intentas",
+   "riesgo": "Un solo resultado Abstergo traerá un contratiempo.",
+   "sinOpciones": "Nada que activar. Rellena rasgos y equipo característico.",
+   "compatible": "si llevas un objeto compatible",
+   "enlaces": "Enlaces conseguidos y necesarios",
+   "anadidos": "añadidos",
+   "dejar": "Dar por bueno",
+   "aceptar": "Aceptar el fracaso",
+   "repetir": "Repetir Abstergo: {n}",
+   "otraReaccion": "Reacción posterior",
+   "pedida": "Quien dirige pide esta prueba",
+   "gastable": "Tienes {n} resultados {s}: {x}",
+   "gratuitos": {
+    "uno": "1 incremento gratuito: elige una ventaja.",
+    "varios": "{n} incrementos gratuitos: elige las ventajas."
+   },
+   "ventajas": {
+    "uno": "y 1 ventaja si hay éxito",
+    "varios": "y {n} ventajas si hay éxito"
+   },
+   "incrementos": {
+    "uno": "Con 1 incremento",
+    "varios": "Con {n} incrementos"
+   }
+  },
+  "Reaccion": {
+   "nombre": "Reacción",
+   "es": "Es una reacción",
+   "pista": "Responde a una amenaza imprevista. Eliges tú el enfoque."
+  },
+  "Contratiempo": {
+   "nombre": "Contratiempo",
+   "menor": "Contratiempo menor",
+   "grave": "Contratiempo grave",
+   "texto": "Algo se tuerce. Quien dirige dice qué."
+  },
+  "Dano": {
+   "titulo": "¿Dónde va el daño?",
+   "texto": "{x} ya está dañado. Elige otro enfoque."
+  },
+  "Hecho": {
+   "dano": "Daño en {x}.",
+   "impedido": "Queda impedido.",
+   "deshecho": "Se han deshecho el daño y los dados gastados."
+  },
+  "Desinc": {
+   "titulo": "Desincronización",
+   "texto": "Sale de la escena y vuelve en la siguiente con la sincronía al {p} %.",
+   "minimo": "La simulación falla. Queda fuera el resto de la escena y vuelve al {p} %.",
+   "boton": "Desincronizar",
+   "no": "Sigue en la escena"
+  },
+  "Habilidad": {
+   "elegir": "Elegir habilidad",
+   "cargar": "Cargar carta",
+   "cerrada": "Se abre al {p} %"
+  },
+  "Fragmento": {
+   "activar": "Activar en esta escena",
+   "activo": "Activo en esta escena",
+   "curar": "Curar todos los daños",
+   "gastado": "Curación usada",
+   "ninguno": "Ninguno en tu poder."
+  },
+  "Clase": {
+   "nombre": "Clase",
+   "fragmento": "Fragmento",
+   "esquirla": "Esquirla",
+   "reliquia": "Reliquia"
+  },
+  "Animus": {
+   "titulo": "Entrar en el Ánimus",
+   "texto": "Mientras dure la simulación, las características del testigo sustituyen a las tuyas.",
+   "quien": "Recuerdo",
+   "entrar": "Entrar en el Ánimus",
+   "dentro": "Dentro como {n} ({p})",
+   "ver": "Abrir su ficha",
+   "salir": "Salir"
+  },
+  "Objetivo": {
+   "uno": "Objetivo clave",
+   "ninguno": "Sin objetivos todavía.",
+   "visible": "Visible para la mesa",
+   "hecho": "Objetivo cumplido",
+   "perdido": "Objetivo fallado",
+   "pendienteN": "pendiente",
+   "logradoN": "cumplido",
+   "falladoN": "fallado",
+   "lograr": "Cumplido",
+   "fallar": "Fallado",
+   "reabrir": "Reabrir",
+   "logrado": "El sangrado de la dotación avanza un nivel.",
+   "logradoSim": "La sincronía de la dotación avanza un nivel.",
+   "fallado": "La historia sigue por otro camino.",
+   "falladoSim": "La dotación pierde un nivel de sincronía.",
+   "cuenta": {
+    "uno": "1 objetivo",
+    "varios": "{n} objetivos"
+   }
+  },
+  "Desafio": {
+   "nombre": "Desafío",
+   "pista": "Marca una prueba superada"
+  },
+  "Debilidad": {
+   "nombre": "Debilidad",
+   "menor": "menor",
+   "grave": "Grave",
+   "pista": "Marca la debilidad como aprovechada"
+  },
+  "Secuencia": {
+   "empezar": "Empezar secuencia",
+   "terminar": "Terminar secuencia",
+   "hoja": "Abrir guion",
+   "fin": "Fin de la secuencia",
+   "parte": "La dotación empieza al {p} % de sincronía",
+   "sim": "Los testigos empezarán al {n} % de sincronía, con dados, cita y desventaja disponibles.",
+   "act": "Los descendientes empezarán con el sangrado de su nivel de EXP, y con dados, cita y desventaja disponibles.",
+   "sinTestigo": "Sin testigo todavía: {l}.",
+   "continuar": "Es continuación directa: los dados gastados siguen gastados",
+   "cambiar": "Ya hay una secuencia en marcha",
+   "cambiarTexto": "Se terminará «{n}» antes de empezar esta.",
+   "terminarTexto": "Se retiran los objetos temporales, los modificadores y las habilidades de los testigos."
+  },
+  "Escena": {
+   "titulo": "Escena {n}",
+   "nueva": "Nueva escena"
+  },
+  "Mod": {
+   "titulo": "Nuevo modificador",
+   "nombre": "Motivo",
+   "n": "Incrementos",
+   "pista": "En positivo, los exige. En negativo, son gratuitos.",
+   "enfoques": "Enfoques (ninguno marcado: todos)",
+   "para": "Afecta a",
+   "todos": "Toda la dotación",
+   "solo": "Solo en reacciones",
+   "escena": "Termina con la escena"
+  },
+  "Curar": {
+   "titulo": "Recuperar daños: {n}",
+   "texto": "En un lugar seguro, quien dirige decide cuántos daños se quitan.",
+   "boton": "Recuperar daños"
+  },
+  "Hito": {
+   "titulo": "Hito de experiencia",
+   "texto": "Cada descendiente podrá subir un nivel de EXP desde su hoja.",
+   "tuyo": "Ya puedes subir un nivel.",
+   "aviso": {
+    "uno": "1 descendiente puede subir de nivel.",
+    "varios": "{n} descendientes pueden subir de nivel."
+   }
+  },
+  "Panel": {
+   "titulo": "Consola del Lector",
+   "sin": "Sin secuencia en marcha",
+   "elige": "Elige una secuencia",
+   "dotacion": "Dotación",
+   "pedir": "Pedir una prueba",
+   "secuencias": "Secuencias",
+   "nadie": "Crea descendientes y da permiso a sus jugadores.",
+   "sinTestigo": "Sin testigo en el Ánimus",
+   "reaccionSiempre": "Exigir una reacción después de cada prueba",
+   "sube": "Avanzar un nivel",
+   "dado": "Recuperar un dado",
+   "desinc": "Desincronizar"
+  },
+  "Crear": {
+   "titulo": "Crear personaje",
+   "corto": "Creación guiada",
+   "boton": "Guardar personaje",
+   "invita": "Reparte dificultades y elige equipo en un minuto.",
+   "descendiente": "Tu personaje de la época actual.",
+   "testigo": "Alguien que vivió aquel recuerdo.",
+   "enfoques": "Dificultad de los enfoques",
+   "bien": "Reparto correcto.",
+   "mal": "Reparto no válido. Opciones: {l}.",
+   "caracteristico": "Característico {n}",
+   "objeto": "Objeto {n} (opcional)",
+   "exp": "Experiencia inicial",
+   "expPista": "Si la mesa acuerda empezar con experiencia, tendrás bajadas de dificultad pendientes.",
+   "novato": "Sin experiencia",
+   "faltaEquipo": "los dos objetos característicos",
+   "falta": "Falta por resolver: {l}.",
+   "faltaDJ": "Guardado sin: {l}."
+  },
+  "Exp": {
+   "nombre": "Nivel de experiencia alcanzado",
+   "titulo": "Experiencia al {p} %",
+   "boton": "Subir EXP",
+   "texto": "Al subir ganas, de forma permanente:",
+   "dado": "1 dado adicional al empezar cada secuencia",
+   "habilidad": "un espacio para una habilidad",
+   "dificultad": "1 punto menos en la dificultad que elijas",
+   "maestro": "la condición de maestro asesino",
+   "cambia": "Cambiar una característica",
+   "nada": "No cambiar nada",
+   "por": "Por esto otro",
+   "hecho": "Ha subido un nivel de experiencia.",
+   "yaMaestro": "Es maestro asesino. Desde ahora, en vez de avanzar recupera dados.",
+   "bajar": "Bajar una dificultad",
+   "bajarTexto": "Elige el enfoque que mejora. Ninguno baja de 1.",
+   "pendiente": "Te queda una bajada por elegir."
+  },
+  "Grupo": {
+   "rasgo": "Rasgos",
+   "equipo": "Equipo característico",
+   "sangrado": "Por el efecto sangrado",
+   "habilidad": "Habilidades",
+   "fragmento": "Fragmento activo",
+   "secuencia": "Impuesto por la secuencia"
+  },
+  "EfectoTipo": {
+   "enlace": "Añade enlaces",
+   "convertir": "Convierte resultados en enlaces",
+   "credo": "Convierte Credo en enlaces",
+   "incremento": "Incremento gratuito",
+   "exige": "Exige incrementos",
+   "repetir": "Repite Abstergo",
+   "gastar": "Gasta resultados",
+   "curar": "Cura los daños",
+   "impide": "Impide si se daña"
+  },
+  "Efecto": {
+   "todas": "cualquier enfoque",
+   "soloReaccion": "(solo reacciones)",
+   "oReaccion": "y en cualquier reacción",
+   "menos": "(−{n} si tienes algún daño)",
+   "si": "— {x}",
+   "enlace": {
+    "uno": "{donde}: +1 enlace",
+    "varios": "{donde}: +{n} enlaces"
+   },
+   "convertir": {
+    "uno": "{donde}: 1 {s} cuenta como enlace",
+    "varios": "{donde}: hasta {n} {s} cuentan como enlaces"
+   },
+   "credo": {
+    "uno": "{donde}: 1 Credo más cuenta como enlace",
+    "varios": "{donde}: {n} Credo más cuentan como enlaces"
+   },
+   "incremento": {
+    "uno": "{donde}: 1 incremento gratuito",
+    "varios": "{donde}: {n} incrementos gratuitos"
+   },
+   "exige": {
+    "uno": "{donde}: exige 1 incremento",
+    "varios": "{donde}: exige {n} incrementos"
+   },
+   "repetir": {
+    "uno": "{donde}: repite 1 Abstergo",
+    "varios": "{donde}: repite hasta {n} Abstergo"
+   },
+   "gastar": {
+    "uno": "{donde}: usa 1 {s}",
+    "varios": "{donde}: usa {n} {s}"
+   },
+   "curar": {
+    "uno": "Una vez por secuencia, cura todos los daños",
+    "varios": "Una vez por secuencia, cura todos los daños"
+   },
+   "impide": {
+    "uno": "{donde}: un daño aquí deja impedido",
+    "varios": "{donde}: un daño aquí deja impedido"
+   }
+  },
+  "Borrar": {
+   "titulo": "Borrar",
+   "boton": "Borrar",
+   "texto": "¿Borrar «{n}»?",
+   "textoFila": "¿Borrar esta entrada?"
+  },
+  "Libro": {
+   "animus": "Manual del Ánimus",
+   "legado": "El Legado de la Hermandad",
+   "forja": "La Forja de la Historia"
+  },
+  "Importar": {
+   "menu": "Importar de tus manuales",
+   "boton": "Importar PDF",
+   "pista": "Lee tus propios PDF y crea en este mundo sus testigos y secuencias.",
+   "titulo": "Importar de tus manuales",
+   "texto": "Elige los PDF en español que tengas. Se leen en tu navegador y no se envían a ningún sitio.",
+   "archivo": "Archivos PDF",
+   "testigos": "Testigos",
+   "retratos": "Retratos de los testigos",
+   "secuencias": "Secuencias, solo visibles para quien dirige",
+   "leyendo": "Leyendo…",
+   "noEs": "«{n}» no coincide con ninguno de los tres manuales.",
+   "listo": "Testigos: {w}. Secuencias: {s}.",
+   "error": "No se ha podido importar: {e}",
+   "carpeta": "Secuencias · {l}"
+  },
+  "Ajuste": {
+   "compensar": "Los incrementos gratuitos cubren los exigidos",
+   "compensarPista": "Un incremento gratuito de una carta o debilidad anula uno exigido. Si se apaga, siempre es una ventaja aparte.",
+   "cerrarSolo": "Aplicar el daño al momento",
+   "cerrarSoloPista": "Si la prueba falla y no quedan dados ni repeticiones, el daño se marca solo. Siempre se puede deshacer.",
+   "unFragmento": "Un solo Fragmento activo por escena",
+   "unFragmentoPista": "Apágalo si permites combinar varios Fragmentos."
+  },
+  "Tecla": {
+   "hoja": "Abrir mi ficha",
+   "reaccion": "Prueba de reacción",
+   "panel": "Consola del Lector"
+  },
+  "Aviso": {
+   "sinPersonaje": "No tienes personaje. Selecciona un token o asigna uno a tu usuario.",
+   "sinPermiso": "Ese personaje no es tuyo.",
+   "impedido": "{n} está impedido y no puede hacer pruebas.",
+   "estasDentro": "Estás dentro del Ánimus: la dotación juega con {n}.",
+   "sinDados": "No quedan tantos dados adicionales.",
+   "sinGastados": "No hay dados gastados que recuperar.",
+   "citaUsada": "Esa cita ya se ha usado en esta secuencia.",
+   "desventajaUsada": "Esa desventaja ya se ha usado en esta secuencia.",
+   "tope": "Ya está al 100 %.",
+   "sinSitio": "Eso solo lo llevan descendientes y testigos.",
+   "sinEspacio": "Los tres espacios de habilidad están ocupados.",
+   "otroFragmento": "{n} ya está activo en esta escena.",
+   "yaCurado": "Ya se ha usado en esta secuencia.",
+   "sinActivar": "Primero activa el Fragmento.",
+   "ileso": "No tiene daños que quitar.",
+   "sinTestigos": "No hay testigos disponibles para este marco temporal.",
+   "testigoOcupado": "No se ha podido cargar ese testigo. Puede que lo lleve otra persona.",
+   "traeDJ": "Pide a quien dirige que añada ese testigo al mundo.",
+   "sinSecuencia": "No hay ninguna secuencia en marcha.",
+   "sinDirector": "Hace falta que quien dirige esté conectado.",
+   "sinRespuesta": "Quien dirige no ha respondido."
+  }
+ }
+}

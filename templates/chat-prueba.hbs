@@ -1,0 +1,17 @@
+<div class="ac-tarjeta {{pista}} {{enfoque}} {{#if exito}}bien{{else}}mal{{/if}}">
+  <header><img src="{{icono}}" alt="" class="ac-chapa {{enfoque}}"><div><h3>{{titulo}}</h3><p>{{#if reaccion}}{{acT "Reaccion.nombre"}}{{else}}{{acT "Prueba.corto"}}{{/if}}{{#if danado}} · {{acT "Danado"}}{{/if}}</p></div><strong title="{{acT 'Prueba.enlaces'}}">{{enlaces}}<small>/{{dificultad}}</small></strong></header>
+  {{#if motivo}}<p class="ac-motivo">{{motivo}}</p>{{/if}}
+  <ul class="ac-dados">{{#each caras}}<li class="{{k}} {{#if vale}}vale{{/if}} {{#if fuera}}fuera{{/if}} {{#if mas}}mas{{/if}} {{#if rep}}rep{{/if}}" title="{{n}}"><img src="{{img}}" alt="{{n}}"></li>{{/each}}</ul>
+  <p class="ac-suma">{{#each suma}}{{#unless @first}} + {{/unless}}{{n}} {{t}}{{/each}}</p>
+  {{#if usadas}}<p class="ac-usadas">{{#each usadas}}{{#unless @first}}, {{/unless}}{{n}}{{#if de}} ({{de}}){{/if}}{{/each}}</p>{{/if}}
+  <p class="ac-veredicto">{{#if exito}}{{acT "Exito"}}{{else}}{{acT "Fracaso"}}{{/if}}</p>
+  {{#if incTexto}}<p class="ac-inc">{{incTexto}}</p>{{/if}}
+  {{#if contra}}<p class="ac-contra-chat"><b>{{contra}}</b> {{acT "Contratiempo.texto"}}</p>{{/if}}
+  {{#each gastos}}<p class="ac-gasto">{{this}}</p>{{/each}}
+  {{#if hecho}}<p class="ac-hecho">{{hecho}}</p>{{/if}}
+  {{#if opcionDados}}<div class="ac-fila" data-quita><select aria-label="{{acT 'Dado.cuantos'}}">{{#each opcionDados}}<option value="{{this}}">{{this}}</option>{{/each}}</select><button type="button" data-ac="dados"><i class="fa-solid fa-dice"></i> {{acT "Dado.tirar"}}</button></div>{{/if}}
+  {{#if opcionRepetir}}<button type="button" data-ac="repetir"><i class="fa-solid fa-rotate"></i> {{acT "Prueba.repetir" n=opcionRepetir}}</button>{{/if}}
+  {{#unless cerrada}}<button type="button" data-ac="cerrar" class="ac-grande">{{#if exito}}{{acT "Prueba.dejar"}}{{else}}{{acT "Prueba.aceptar"}}{{/if}}</button>{{/unless}}
+  {{#if fuera}}<div class="ac-fila" data-quita><button type="button" data-ac="desincronizar" data-dj>{{acT "Desinc.boton"}}</button><button type="button" data-ac="conservar" data-dj>{{acT "Desinc.no"}}</button></div>{{/if}}
+  {{#if cerrada}}{{#if otraReaccion}}<button type="button" data-ac="reaccion"><i class="fa-solid fa-bolt"></i> {{acT "Prueba.otraReaccion"}}</button>{{/if}}{{#if antes}}<button type="button" data-ac="deshacer" class="ac-tenue">{{acT "Deshacer"}}</button>{{/if}}{{/if}}
+</div>

@@ -1,0 +1,103 @@
+<div class="ac-pagina {{clase}} {{#if impedido}}caido{{/if}}">
+  <header class="ac-cab {{#if sinRetrato}}sin{{/if}}">
+    <div class="ac-lamina" aria-hidden="true"><i style="--l:url('/{{lamina}}')"></i><i style="--l:url('/{{lamina}}')"></i><i style="--l:url('/{{lamina}}')"></i></div>
+    {{#unless sinRetrato}}<button type="button" class="ac-retrato" data-action="acRetrato" aria-label="{{acT 'Retrato'}}"><img src="{{doc.img}}" alt="{{doc.name}}"></button>{{/unless}}
+    <div class="ac-mandos">
+      {{#if sec}}<span class="ac-enlace"><i class="fa-solid fa-film"></i> {{sec}}</span>{{/if}}
+      {{#if editable}}{{#if sinRetrato}}<button type="button" data-action="acRetrato"><i class="fa-solid fa-image"></i> {{acT "Retrato"}}</button>{{/if}}
+      <button type="button" data-action="acCrear"><i class="fa-solid fa-wand-magic-sparkles"></i> {{acT "Crear.corto"}}</button>
+      <button type="button" data-action="acEditar" aria-pressed="{{edit}}"><i class="fa-solid {{#if edit}}fa-check{{else}}fa-pen{{/if}}"></i> {{#if edit}}{{acT "Listo"}}{{else}}{{acT "Editar"}}{{/if}}</button>{{/if}}
+    </div>
+    <div class="ac-titulo">
+      <p class="ac-marco">{{#if descendiente}}{{acT "EpocaActual"}}{{else}}{{epocaN}}{{/if}}{{#if maestro}} <b>{{acT "Maestro"}}</b>{{/if}}</p>
+      {{#if edit}}<textarea class="ac-nombre" name="name" rows="1" aria-label="{{acT 'Nombre'}}">{{source.name}}</textarea>{{else}}<h1 class="ac-nombre">{{doc.name}}</h1>{{/if}}
+      {{#if edit}}<div class="ac-linea"><input type="text" name="system.identidad" value="{{source.system.identidad}}" placeholder="{{acT 'Identidad'}}">{{#if descendiente}}<input type="text" name="system.edad" value="{{source.system.edad}}" placeholder="{{acT 'Edad'}}" class="corto">{{else}}<select name="system.epoca">{{selectOptions epocas selected=system.epoca}}</select>{{/if}}</div>
+      {{else}}{{#if system.identidad}}<p class="ac-identidad">{{system.identidad}}{{#if system.edad}}, {{system.edad}}{{/if}}</p>{{/if}}{{/if}}
+    </div>
+  </header>
+
+  {{#if impedido}}<div class="ac-alerta"><b>{{acT "Estado.impedido"}}</b><span>{{acT "ImpedidoTexto"}}</span>{{#if editable}}<button type="button" data-action="acImpedido">{{acT "Levantar"}}</button>{{/if}}</div>{{/if}}
+  {{#if hitos}}<div class="ac-alerta bien"><b>{{acT "Hito.titulo"}}</b><span>{{acT "Hito.tuyo"}}</span>{{#if editable}}<button type="button" data-action="acExp">{{acT "Exp.boton"}}</button>{{/if}}</div>{{/if}}
+  {{#if bajadas}}<div class="ac-alerta bien"><b>{{acT "Exp.bajar"}}</b><span>{{acT "Exp.pendiente"}}</span>{{#if editable}}<button type="button" data-action="acBajar">{{acT "Elegir"}}</button>{{/if}}</div>{{/if}}
+  {{#if vacio}}{{#if editable}}<div class="ac-alerta bien"><b>{{acT "Crear.titulo"}}</b><span>{{acT "Crear.invita"}}</span><button type="button" data-action="acCrear">{{acT "Crear.corto"}}</button></div>{{/if}}{{/if}}
+
+  <section class="ac-enfoques" aria-label="{{acT 'Enfoques'}}">
+    {{#each enfoques}}
+    <div class="ac-enfoque {{k}} {{#if danado}}roto{{/if}}" style="--n:{{valor}}">
+      <button type="button" class="ac-tira" data-action="acProbar" data-k="{{k}}" data-arrastra="{{k}}" draggable="true" aria-label="{{acT 'Prueba.boton' n=n v=valor}}" title="{{acT 'Prueba.pista'}}">
+        <span class="ac-cifra">{{valor}}</span><img src="{{img}}" alt=""><span class="ac-en">{{n}}</span>
+        <span class="ac-cadena" aria-hidden="true">{{#each eslabones}}<i></i>{{/each}}</span>
+      </button>
+      {{#if @root.edit}}<label class="ac-valor">{{acT "Dificultad"}}<input type="number" name="system.enfoques.{{k}}.valor" value="{{valor}}" min="1" max="9"></label>{{/if}}
+      <button type="button" class="ac-dano" data-action="acDano" data-k="{{k}}" aria-pressed="{{danado}}" {{disabled (not @root.editable)}}>{{#if danado}}{{acT "Danado"}}{{else}}{{acT "Ileso"}}{{/if}}</button>
+    </div>
+    {{/each}}
+    <button type="button" class="ac-reaccion" data-action="acReaccion" title="{{acT 'Reaccion.pista'}}"><i class="fa-solid fa-bolt"></i> {{acT "Prueba.reaccionBoton"}}</button>
+  </section>
+
+  <section class="ac-descenso">
+    <div class="ac-nivel"><strong>{{porcentaje}}<small>%</small></strong><span>{{pistaN}}</span><em>{{#if dados}}{{#if (eq dados 1)}}{{acT "Dados.uno"}}{{else}}{{acT "Dados.varios" n=dados}}{{/if}}{{else}}{{acT "Dados.nada"}}{{/if}}</em></div>
+    <div class="ac-eje">
+      <svg class="ac-helice" viewBox="0 0 {{h.ancho}} {{h.alto}}" preserveAspectRatio="none" aria-hidden="true">
+        {{#each h.bases}}<path class="base {{#if on}}on{{/if}}" d="M{{a}} {{y}}H{{b}}"/>{{/each}}
+        <path class="hebra" d="{{h.uno}}"/><path class="hebra b" d="{{h.dos}}"/>
+        <clipPath id="ac-corte-{{doc.id}}"><rect width="{{h.ancho}}" height="{{h.corte}}"/></clipPath>
+        <g clip-path="url(#ac-corte-{{doc.id}})"><path class="hebra viva" d="{{h.uno}}"/><path class="hebra b viva" d="{{h.dos}}"/></g>
+      </svg>
+      <ol>
+        {{#each pasos}}
+        <li class="ac-paso {{#if on}}on{{/if}} {{#if gastado}}gastado{{/if}} {{#if espacio}}con{{/if}}">
+          <div class="ac-nodo">
+            <button type="button" class="ac-pct" data-action="acNivel" data-n="{{n}}" {{disabled (not @root.edit)}}>{{v}}<small>%</small></button>
+            <button type="button" class="ac-dadito" data-action="acDado" data-i="{{i}}" title="{{pista}}" aria-label="{{pista}}" {{disabled (or (not on) (not @root.editable))}}></button>
+            {{#if exp}}<span class="ac-exp" title="{{acT 'Exp.nombre'}}">EXP</span>{{/if}}
+          </div>
+          {{#if espacio}}
+          <div class="ac-hab {{#if abierto}}abierta{{/if}}">
+            {{#if hab}}<article data-item-id="{{hab.id}}"><h3><button type="button" data-action="acAbrir">{{hab.i.name}}</button>{{#if @root.edit}}<button type="button" class="ac-x" data-action="acBorrar" aria-label="{{acT 'Borrar.titulo'}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</h3>{{#each hab.lineas}}<p>{{this}}.</p>{{/each}}{{#if hab.texto}}<div class="ac-rico">{{{hab.texto}}}</div>{{/if}}{{#unless abierto}}<small>{{acT "Habilidad.cerrada" p=v}}</small>{{/unless}}</article>
+            {{else}}{{#if abierto}}{{#if @root.editable}}<button type="button" class="ac-hueco" data-action="acElegir" data-n="{{espacio}}"><i class="fa-solid fa-plus"></i> {{acT "Habilidad.elegir"}}</button>{{/if}}{{else}}<p class="ac-vacio">{{acT "Habilidad.cerrada" p=v}}</p>{{/if}}{{/if}}
+          </div>{{/if}}
+        </li>
+        {{/each}}
+      </ol>
+    </div>
+    <div class="ac-caracter">
+      <div class="ac-cita">{{#if edit}}<textarea name="system.cita" rows="2" placeholder="{{acT 'Cita.nombre'}}">{{source.system.cita}}</textarea>{{else}}<blockquote>{{#if system.cita}}«{{system.cita}}»{{else}}{{acT "Cita.vacia"}}{{/if}}</blockquote>{{/if}}
+        {{#if editable}}<button type="button" data-action="acCita" {{disabled system.usos.cita}}>{{#if system.usos.cita}}{{acT "Cita.hecha"}}{{else}}{{acT "Cita.usar"}}{{/if}}</button>{{/if}}</div>
+      <div class="ac-rasgos"><h2>{{acT "Rasgos"}}</h2>{{#if edit}}<div data-lista="rasgos">{{#each rasgos}}<input type="text" data-campo="{{i}}" value="{{n}}" aria-label="{{acT 'Rasgos'}}">{{/each}}</div>{{else}}{{#each rasgos}}{{#if n}}<p>{{n}}</p>{{/if}}{{/each}}{{/if}}</div>
+      <div class="ac-falla"><h2>{{acT "Desventaja"}}</h2>{{#if edit}}<input type="text" name="system.desventaja" value="{{source.system.desventaja}}">{{else}}<p>{{system.desventaja}}</p>{{/if}}
+        {{#if editable}}<button type="button" data-action="acDesventaja" {{disabled system.usos.desventaja}}>{{#if system.usos.desventaja}}{{acT "DesventajaUso.hecha"}}{{else}}{{acT "DesventajaUso.usar"}}{{/if}}</button>{{/if}}</div>
+      <div class="ac-idiomas"><h2>{{acT "Idiomas"}}</h2>{{#if edit}}<input type="text" name="system.idiomas" value="{{source.system.idiomas}}">{{else}}<p>{{system.idiomas}}</p>{{/if}}</div>
+    </div>
+  </section>
+
+  <section class="ac-inventario">
+    <h2>{{acT "Inventario"}}</h2>
+    <div class="ac-firmas">{{#each caracteristicos}}<div class="ac-firma" data-item-id="{{this.id}}"><button type="button" data-action="acAbrir">{{this.name}}</button>{{#if @root.editable}}<button type="button" class="ac-x" data-action="acBorrar" aria-label="{{acT 'Borrar.titulo'}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</div>{{/each}}
+      {{#if huecosCar}}{{#if editable}}<button type="button" class="ac-hueco" data-action="acAnadir" data-tipo="objeto" data-car="1"><i class="fa-solid fa-plus"></i> {{acT "Caracteristico"}}</button>{{/if}}{{/if}}</div>
+    <ul class="ac-objetos">{{#each objetos}}<li data-item-id="{{this.id}}"><button type="button" data-action="acAbrir">{{this.name}}</button>{{#if @root.editable}}<button type="button" class="ac-x" data-action="acBorrar" aria-label="{{acT 'Borrar.titulo'}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</li>{{/each}}
+      {{#each temporales}}<li data-item-id="{{this.id}}" class="tmp"><button type="button" data-action="acAbrir">{{this.name}}</button><small>{{acT "Temporal"}}</small>{{#if @root.editable}}<button type="button" class="ac-x" data-action="acBorrar" aria-label="{{acT 'Borrar.titulo'}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</li>{{/each}}
+    </ul>
+    {{#if editable}}<div class="ac-pie">{{#if huecos}}<button type="button" data-action="acAnadir" data-tipo="objeto"><i class="fa-solid fa-plus"></i> {{#if (eq huecos 1)}}{{acT "Huecos.uno"}}{{else}}{{acT "Huecos.varios" n=huecos}}{{/if}}</button>{{/if}}<button type="button" data-action="acAnadir" data-tipo="objeto" data-temp="1"><i class="fa-solid fa-hourglass-half"></i> {{acT "ObjetoTemporal"}}</button></div>{{/if}}
+  </section>
+
+  <section class="ac-fragmentos">
+    <h2>{{acT "Fragmentos"}}</h2>
+    {{#each fragmentos}}<article data-item-id="{{id}}" class="{{#if i.system.activo}}activo{{/if}}"><h3><button type="button" data-action="acAbrir">{{i.name}}</button></h3>{{#if i.system.poderes}}<p>{{i.system.poderes}}</p>{{/if}}{{#each lineas}}<p>{{this}}.</p>{{/each}}
+      {{#if @root.editable}}<div class="ac-pie"><button type="button" data-action="acActivar" aria-pressed="{{i.system.activo}}">{{#if i.system.activo}}{{acT "Fragmento.activo"}}{{else}}{{acT "Fragmento.activar"}}{{/if}}</button>{{#if cura}}<button type="button" data-action="acFragCura" {{disabled i.system.gastado}}>{{#if i.system.gastado}}{{acT "Fragmento.gastado"}}{{else}}{{acT "Fragmento.curar"}}{{/if}}</button>{{/if}}{{#if @root.edit}}<button type="button" data-action="acBorrar">{{acT "Borrar.boton"}}</button>{{/if}}</div>{{/if}}</article>
+    {{else}}<p class="ac-vacio">{{acT "Fragmento.ninguno"}}</p>{{/each}}
+  </section>
+
+  {{#if descendiente}}
+  <section class="ac-linaje">
+    <div class="ac-linaje-cab"><h2>{{acT "Linaje"}}</h2>{{#if testigo}}<p>{{acT "Animus.dentro" n=testigo.name p=papelN}}</p><button type="button" data-action="acVer" data-uuid="{{testigo.uuid}}">{{acT "Animus.ver"}}</button>{{#if editable}}<button type="button" data-action="acSalir">{{acT "Animus.salir"}}</button>{{/if}}{{else}}{{#if editable}}<button type="button" class="ac-grande" data-action="acAnimus"><i class="fa-solid fa-person-falling"></i> {{acT "Animus.entrar"}}</button>{{/if}}{{/if}}</div>
+    {{#each antepasados}}
+    <article class="ac-antepasado"><div class="ac-franja" aria-hidden="true" style="--l:url('/{{lamina}}')"></div><div class="ac-ante-texto"><h3><button type="button" data-action="acVer" data-uuid="{{uuid}}">{{name}}</button></h3><small>{{epoca}}</small>{{#if w.system.cita}}<blockquote>«{{w.system.cita}}»</blockquote>{{/if}}
+      {{#if @root.sangre}}{{#if @root.editable}}<div class="ac-pie"><button type="button" data-action="acCita" data-uuid="{{uuid}}" {{disabled cita}}>{{acT "Cita.suya"}}</button><button type="button" data-action="acDesventaja" data-uuid="{{uuid}}" {{disabled desventaja}}>{{acT "DesventajaUso.suya" d=w.system.desventaja}}</button></div>{{/if}}{{/if}}</div>
+      {{#if @root.edit}}<button type="button" class="ac-x" data-action="acQuitaAntepasado" data-uuid="{{uuid}}" aria-label="{{acT 'Borrar.titulo'}}"><i class="fa-solid fa-link-slash"></i></button>{{/if}}</article>
+    {{else}}<p class="ac-vacio">{{acT "LinajeVacio"}}</p>{{/each}}
+  </section>{{/if}}
+
+  <section class="ac-notas"><h2>{{acT "Notas"}}</h2>{{#if edit}}<prose-mirror name="system.notas" value="{{source.system.notas}}" toggled>{{{notasRicas}}}</prose-mirror>{{else}}<div class="ac-rico">{{{notasRicas}}}</div>{{/if}}
+    {{#if descendiente}}{{#if editable}}<div class="ac-pie"><button type="button" data-action="acExp" {{disabled (eq system.exp 6)}}><i class="fa-solid fa-angles-up"></i> {{acT "Exp.boton"}}</button>{{#unless impedido}}<button type="button" data-action="acImpedido">{{acT "Impedir"}}</button>{{/unless}}</div>{{/if}}{{/if}}</section>
+</div>

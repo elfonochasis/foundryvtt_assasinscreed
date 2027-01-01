@@ -1,0 +1,183 @@
+{
+  "id": "assasinscreed",
+  "title": "Assassin's Creed: El juego de rol (no oficial)",
+  "type": "system",
+  "description": "Sistema no oficial, en español, para jugar al juego de rol de Assassin's Creed con tus manuales: pruebas de enlaces, daños y contratiempos, sincronía y sangrado, habilidades, Fragmentos del Edén, creación guiada, consola para quien dirige e importador de testigos y secuencias desde tu propio PDF.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371"
+  },
+  "esmodules": [
+    "assasinscreed.mjs"
+  ],
+  "styles": [
+    "styles/assasinscreed.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (interfaz en español)",
+      "path": "lang/es.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "descendiente": {
+        "htmlFields": [
+          "descripcion",
+          "notas"
+        ]
+      },
+      "testigo": {
+        "htmlFields": [
+          "descripcion",
+          "notas"
+        ]
+      },
+      "pnj": {
+        "htmlFields": [
+          "descripcion",
+          "notasDJ"
+        ]
+      },
+      "secuencia": {
+        "htmlFields": [
+          "descripcion",
+          "notas"
+        ]
+      }
+    },
+    "Item": {
+      "objeto": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "habilidad": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "fragmento": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "habilidades",
+      "label": "Cartas de habilidad",
+      "path": "packs/habilidades",
+      "type": "Item",
+      "system": "assasinscreed",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "fragmentos",
+      "label": "Fragmentos del Edén",
+      "path": "packs/fragmentos",
+      "type": "Item",
+      "system": "assasinscreed",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "ejemplos",
+      "label": "Personajes de muestra",
+      "path": "packs/ejemplos",
+      "type": "Actor",
+      "system": "assasinscreed",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "pantalla",
+      "label": "Pantalla del Lector",
+      "path": "packs/pantalla",
+      "type": "JournalEntry",
+      "system": "assasinscreed",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Assassin's Creed",
+      "sorting": "m",
+      "color": "#12424f",
+      "packs": [
+        "habilidades",
+        "fragmentos",
+        "ejemplos",
+        "pantalla"
+      ]
+    }
+  ],
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "danos",
+  "secondaryTokenAttribute": "adicionales",
+  "socket": false,
+  "url": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed",
+  "manifest": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/releases/latest/download/assasinscreed.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/issues",
+  "readme": "https://github.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed#readme",
+  "media": [
+    {
+      "type": "setup",
+      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/portada.jpg"
+    },
+    {
+      "type": "cover",
+      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/portada.jpg"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/hoja.jpg",
+      "caption": "Hoja de descendiente"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/testigo.jpg",
+      "caption": "Hoja de testigo"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/chat.jpg",
+      "caption": "Tarjetas de chat"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/elfonochasis-foundryvtt_assasinscreed/main/docs/capturas/panel.jpg",
+      "caption": "Consola del Lector"
+    }
+  ]
+}

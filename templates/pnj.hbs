@@ -1,0 +1,9 @@
+<div class="ac-pagina ac-mini">
+  <header class="ac-cab {{#if sinRetrato}}sin{{/if}}"><div class="ac-lamina" aria-hidden="true"><i style="--l:url('/{{lamina}}')"></i><i style="--l:url('/{{lamina}}')"></i><i style="--l:url('/{{lamina}}')"></i></div>
+    {{#unless sinRetrato}}<button type="button" class="ac-retrato" data-action="acRetrato" aria-label="{{acT 'Retrato'}}"><img src="{{doc.img}}" alt="{{doc.name}}"></button>{{/unless}}
+    <div class="ac-mandos">{{#if editable}}{{#if sinRetrato}}<button type="button" data-action="acRetrato"><i class="fa-solid fa-image"></i> {{acT "Retrato"}}</button>{{/if}}<button type="button" data-action="acEditar" aria-pressed="{{edit}}">{{#if edit}}{{acT "Listo"}}{{else}}{{acT "Editar"}}{{/if}}</button>{{/if}}</div>
+    <div class="ac-titulo"><p class="ac-marco">{{epocaN}}</p>{{#if edit}}<textarea class="ac-nombre" name="name" rows="1">{{source.name}}</textarea><div class="ac-linea"><input type="text" name="system.papel" value="{{source.system.papel}}" placeholder="{{acT 'PapelPnj'}}"><select name="system.epoca">{{selectOptions epocas selected=system.epoca}}</select></div>{{else}}<h1 class="ac-nombre">{{doc.name}}</h1>{{#if system.papel}}<p class="ac-identidad">{{system.papel}}</p>{{/if}}{{/if}}</div></header>
+  <section class="ac-notas">{{#if edit}}<input type="text" name="system.cita" value="{{source.system.cita}}" placeholder="{{acT 'Cita.nombre'}}">{{else}}{{#if system.cita}}<blockquote>«{{system.cita}}»</blockquote>{{/if}}{{/if}}
+    <h2>{{acT "Descripcion"}}</h2>{{#if edit}}<prose-mirror name="system.descripcion" value="{{source.system.descripcion}}" toggled>{{{descripcionRica}}}</prose-mirror>{{else}}<div class="ac-rico">{{{descripcionRica}}}</div>{{/if}}
+    {{#if esDJ}}<h2>{{acT "NotasDJ"}}</h2>{{#if edit}}<prose-mirror name="system.notasDJ" value="{{source.system.notasDJ}}" toggled>{{{notasDJRicas}}}</prose-mirror>{{else}}<div class="ac-rico">{{{notasDJRicas}}}</div>{{/if}}{{/if}}</section>
+</div>
