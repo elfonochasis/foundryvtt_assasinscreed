@@ -461,6 +461,9 @@
    "testigos": "Testigos",
    "retratos": "Retratos de los testigos",
    "secuencias": "Secuencias, solo visibles para quien dirige",
+   "dados": "Símbolos de los dados (Manual del Ánimus)",
+   "recarga": "Símbolos importados. Recarga Foundry en todos los equipos para verlos.",
+   "sinDados": "No se han encontrado los símbolos de los dados en ese PDF. Siguen los del sistema.",
    "leyendo": "Leyendo…",
    "noEs": "«{n}» no coincide con ninguno de los tres manuales.",
    "listo": "Testigos: {w}. Secuencias: {s}.",
@@ -468,6 +471,8 @@
    "carpeta": "Secuencias · {l}"
   },
   "Ajuste": {
+   "simbolosManual": "Símbolos del manual en los dados",
+   "simbolosManualPista": "Si los has importado de tu PDF, se usan en los dados, las tarjetas y las hojas. Apágalo para volver a los del sistema.",
    "compensar": "Los incrementos gratuitos cubren los exigidos",
    "compensarPista": "Un incremento gratuito de una carta o debilidad anula uno exigido. Si se apaga, siempre es una ventaja aparte.",
    "cerrarSolo": "Aplicar el daño al momento",

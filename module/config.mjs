@@ -6,7 +6,10 @@ export const CARAS = ["", "abstergo", "accion", "sigilo", "ingenio", "social", "
 /** Letra del dado de enlaces en las fórmulas: 6da. */
 export const DADO = "a";
 export const ICONOS = { abstergo: "broken-pottery", accion: "fist", sigilo: "domino-mask", ingenio: "eye-target", social: "conversation", credo: "linked-rings" };
-export const icono = n => `${RUTA}/assets/iconos/${ICONOS[n] ?? n}.svg`;
+/** Carpeta con los símbolos sacados del PDF de quien dirige, o "" si no se han importado o no se quieren. */
+export const delManual = () => { const s = globalThis.game?.settings; return s?.get(ID, "simbolosManual") ? s.get(ID, "carpetaDados") : ""; };
+export const rutaDados = () => delManual() || `${RUTA}/assets/dados`;
+export const icono = n => { const m = CARAS.indexOf(n) > 0 && delManual(); return m ? `${m}/${n}-simbolo.webp` : `${RUTA}/assets/iconos/${ICONOS[n] ?? n}.svg`; };
 /** Niveles de sincronía, sangrado y EXP (110). */
 export const PASOS = [25, 40, 55, 70, 85, 100];
 /** Nivel que abre cada espacio de habilidad (114, 116). */

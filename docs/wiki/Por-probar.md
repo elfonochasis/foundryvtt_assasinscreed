@@ -7,4 +7,5 @@ Las reglas, una partida simulada y todas las ventanas tienen pruebas automática
 - [ ] Jugar con un director y dos jugadores a la vez.
 - [ ] Interfaz clara y oscura, y ventanas separadas.
 - [ ] Dados de Dice So Nice: que el símbolo de arriba coincida con el de la tarjeta en las seis caras.
+- [ ] Importar los símbolos de los dados del manual, recargar y verlos como jugador.
 - [ ] `/r 6da` en el chat: símbolos en lugar de números, también al recargar.

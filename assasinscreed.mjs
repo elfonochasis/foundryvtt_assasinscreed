@@ -1,4 +1,4 @@
-import { ID, RUTA, CARAS, DADO, icono } from "./module/config.mjs";
+import { ID, CARAS, DADO, icono, rutaDados } from "./module/config.mjs";
 import { configurarEstados } from "./module/compat.mjs";
 import { ACTORES, ITEMS } from "./module/datos.mjs";
 import { ACActor, ACItem } from "./module/documentos.mjs";
@@ -13,7 +13,7 @@ import { registrarDados } from "./module/dados.mjs";
 registrarSoporte({ id: ID, tipo: "system", titulo: "Assassin's Creed: El juego de rol", repo: "https://github.com/elfonochasis/foundryvtt_assasinscreed" });
 
 /** El dado de enlaces (96), «/r 6da»: con sus símbolos para toda la mesa, sin tocar los d6 normales de cada cual. */
-registrarDados({ id: ID, titulo: "Assassin's Creed", dados: [{ letra: DADO, nombre: "AC.Dado.nombre", ruta: `${RUTA}/assets/dados`, caras: CARAS.slice(1), textos: "AC.Cara", color: { fondo: "#12262f", tinta: "#ffffff" } }] });
+registrarDados({ id: ID, titulo: "Assassin's Creed", dados: [{ letra: DADO, nombre: "AC.Dado.nombre", ruta: rutaDados, caras: CARAS.slice(1), textos: "AC.Cara", color: { fondo: "#12262f", tinta: "#ffffff" } }] });
 
 class MenuImportar extends foundry.applications.api.ApplicationV2 { async render() { importar(); return this; } }
 
@@ -32,6 +32,8 @@ Hooks.once("init", () => {
 
   game.settings.register(ID, "secuencia", { scope: "world", config: false, type: String, default: "", onChange: () => { refrescar(); for (const a of game.actors) if (a.persona && a.sheet?.rendered) a.sheet.render(); } });
   for (const [k, d] of [["compensar", true], ["cerrarSolo", true], ["unFragmento", true]]) game.settings.register(ID, k, { scope: "world", config: true, name: `AC.Ajuste.${k}`, hint: `AC.Ajuste.${k}Pista`, type: Boolean, default: d });
+  game.settings.register(ID, "carpetaDados", { scope: "world", config: false, type: String, default: "" });
+  game.settings.register(ID, "simbolosManual", { scope: "world", config: true, requiresReload: true, name: "AC.Ajuste.simbolosManual", hint: "AC.Ajuste.simbolosManualPista", type: Boolean, default: true });
   game.settings.registerMenu(ID, "importar", { name: "AC.Importar.menu", label: "AC.Importar.boton", hint: "AC.Importar.pista", icon: "fa-solid fa-file-import", type: MenuImportar, restricted: true });
   const tecla = (k, key, f, x = {}) => game.keybindings.register(ID, k, { name: `AC.Tecla.${k}`, editable: [{ key, modifiers: ["Shift"] }], onDown: () => { f(); return true; }, ...x });
   tecla("hoja", "KeyH", () => miPersonaje()?.sheet.render({ force: true }) ?? avisar("Aviso.sinPersonaje")); tecla("reaccion", "KeyR", () => probar(miPersonaje(), "", { reaccion: true })); tecla("panel", "KeyA", abrirPanel, { restricted: true });

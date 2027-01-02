@@ -13,6 +13,7 @@
  * Una cara vacía es null, y una con dos símbolos, una lista: ["exito", "ventaja"] usa exito-ventaja.webp y cuenta los dos.
  * En un sistema ya publicado: «clase» conserva el nombre de la clase que tenía el dado, para que las tiradas guardadas no
  * pierdan sus símbolos, y «textos» aprovecha otra ruta de lang/es.json en lugar de «<id>.Dado».
+ * «ruta» también puede ser una función, para elegir carpeta según un ajuste (p. ej. símbolos importados del PDF de cada mesa).
  * Por cada símbolo hacen falta el texto «<id>.Dado.<símbolo>» en lang/es.json y, en «ruta», <símbolo>.webp de 256 × 256
  * (la cara en 3D) y <símbolo>-chat.webp (ajustado, para el chat). Con «relieve: true», también <símbolo>-relieve.webp.
  * Las tres las prepara scripts/caras_dado.py, de la skill fichas-tematicas.
@@ -39,6 +40,7 @@ export function registrarDados({ id, titulo, dados }) {
 
 const texto = clave => game.i18n.localize(clave);
 const simbolos = cara => (cara == null ? [] : [cara].flat());
+const rutaDe = d => (typeof d.ruta === "function" ? d.ruta() : d.ruta);
 const archivo = cara => simbolos(cara).join("-");
 
 function crearClase(id, d) {
@@ -56,7 +58,7 @@ function crearClase(id, d) {
       const nombre = simbolos(cara).map(s => texto(`${d.textos ?? `${id}.Dado`}.${s}`)).join(" + ").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
       // El color del dado va detrás: un símbolo blanco no se vería sobre un chat claro.
       const fondo = d.color ? ` style="background:${d.color.fondo};border-radius:15%"` : "";
-      return new Handlebars.SafeString(`<img class="cara-dado" src="${d.ruta}/${archivo(cara)}-chat.webp" width="24" height="24"${fondo} alt="${nombre}" data-tooltip="${nombre}">`);
+      return new Handlebars.SafeString(`<img class="cara-dado" src="${rutaDe(d)}/${archivo(cara)}-chat.webp" width="24" height="24"${fondo} alt="${nombre}" data-tooltip="${nombre}">`);
     }
 
     /** Con la clase «dk», para darle estilo. El núcleo pinta de verde el valor más alto y de rojo el 1: en un dado de símbolos eso miente. */
@@ -71,7 +73,7 @@ function vestir(dice3d, { id, titulo, dados }) {
   // Objeto simple y no la clase DiceSystem: importarla de «../dice-so-nice/» impediría arrancar a quien no tenga el módulo.
   dice3d.addSystem({ id, name: titulo, group: titulo }, "default");
   for (const d of dados) {
-    const imagen = (cara, sufijo = "") => (archivo(cara) ? `${d.ruta}/${archivo(cara)}${sufijo}.webp` : ""), type = `d${d.letra}`, colorset = d.color ? `${id}-${d.letra}` : undefined;
+    const imagen = (cara, sufijo = "") => (archivo(cara) ? `${rutaDe(d)}/${archivo(cara)}${sufijo}.webp` : ""), type = `d${d.letra}`, colorset = d.color ? `${id}-${d.letra}` : undefined;
     // Con color propio el símbolo se lee siempre, tenga el jugador los dados que tenga.
     if (d.color) dice3d.addColorset({
       name: colorset, description: texto(d.nombre), category: titulo,
