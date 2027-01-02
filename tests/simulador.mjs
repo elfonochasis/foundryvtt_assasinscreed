@@ -96,7 +96,7 @@ class Roll {
     this.dice = []; this.total = 0;
     const dado = () => simulador.dados.shift();
     const uno = x => { // NdC con kh, kl, r1 y r<=2
-      const m = x.match(/^(\d*)d(\d+)(kh|kl)?(r1|r<=2)?$/); if (!m) { if (/^\d+$/.test(x)) return Number(x); throw new Error(`fórmula: ${x}`); }
+      const m = x.replace(/^(\d*)da$/, "$1d6").match(/^(\d*)d(\d+)(kh|kl)?(r1|r<=2)?$/); if (!m) { if (/^\d+$/.test(x)) return Number(x); throw new Error(`fórmula: ${x}`); }
       const n = Number(m[1] || 1), c = Number(m[2]), results = [];
       for (let i = 0; i < n; i++) { let v = dado() ?? 1 + Math.floor(Math.random() * c); if (v > c) throw new Error(`${v} en d${c}`); if ((m[4] === "r1" && v === 1) || (m[4] === "r<=2" && v <= 2)) { results.push({ result: v, rerolled: true, active: false }); v = dado() ?? 1 + Math.floor(Math.random() * c); } results.push({ result: v }); }
       this.dice.push({ faces: c, results }); const v = results.filter(r => !r.rerolled).map(r => r.result);

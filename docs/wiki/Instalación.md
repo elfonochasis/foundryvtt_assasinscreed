@@ -9,4 +9,4 @@ https://github.com/elfonochasis/foundryvtt_assasinscreed/releases/latest/downloa
 
 3. Crea un mundo con el sistema. Funciona en Foundry 14 y es compatible con la 13.
 
-Si usas Dice So Nice, elige en sus ajustes el sistema de dados «Sistema de Enlaces».
+Dice So Nice es opcional. Si lo usas, el dado de enlaces rueda con sus símbolos para toda la mesa, sin elegir nada. Tus d6 normales no cambian.

@@ -9,4 +9,8 @@
 
 Los dados que cuentan salen más altos; los adicionales son redondos. **Deshacer** devuelve daños y dados.
 
+## El dado de enlaces
+
+Para una tirada suelta, escribe `/r 6da` en el chat, con el número de dados que quieras. Salen los símbolos del juego: Abstergo, Acción, Sigilo, Ingenio, Social y Credo.
+
 El juego no tiene turnos ni iniciativa. El rastreador de combate de Foundry sirve solo para llevar el orden que quiera la mesa.

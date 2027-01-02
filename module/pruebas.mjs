@@ -1,5 +1,5 @@
 /** Pruebas de enfoque y de reacción, de principio a fin. */
-import { CARAS, ENFOQUES, ID, icono } from "./config.mjs";
+import { CARAS, DADO, ENFOQUES, ID, icono } from "./config.mjs";
 import { afecta, disponibles, dificultad, evaluar, sumar } from "./reglas.mjs";
 import { ajuste, avisar, boton, dialogo, esc, miPersonaje, pintar, plural, repintar, secuencia, t, tarjeta, enSimulacion } from "./util.mjs";
 import { unaVez } from "./uno-a-uno.mjs";
@@ -54,7 +54,7 @@ export async function probar(a, enfoque = "", { reaccion = false, rapido = false
       if (!r || r === "tirar") return null; v = r;
     }
     const l = opciones(a, v), usa = v.elegidas ? v.elegidas.map(i => l[i]).filter(Boolean) : l.filter(o => o.auto), s = sumar(usa.map(o => o.efecto), a.system.danos.value), en = a.system.enfoques[v.enfoque], D = dificultad(en.valor, v.pedidos + s.exige, s.gratis, ajuste("compensar"));
-    const roll = new Roll("6d6"); await roll.evaluate();
+    const roll = new Roll(`6d${DADO}`); await roll.evaluate();
     const datos = {
       uuid: a.uuid, nombre: a.name, img: a.img, pista: a.type === "testigo" ? "sincronia" : "sangrado", enfoque: v.enfoque, reaccion: v.reaccion, danado: en.danado, motivo: v.motivo, base: en.valor, pedidos: v.pedidos + s.exige, cubiertos: D.cubiertos, dificultad: D.total, ventajas: D.ventajas,
       credo: s.credo, extra: s.extra, convertir: s.convertir, gastar: s.gastar, repetir: s.repetir, usadas: usa.map(o => ({ n: o.nombre, de: o.de ?? "", g: o.grupo })), dados: roll.dice[0].results.map(x => ({ v: x.result })), tirados: false, cerrada: false, hecho: "", antes: null
@@ -81,12 +81,12 @@ const abre = async m => { const d = foundry.utils.deepClone(m.flags[ID].datos); 
 /** Dados adicionales: todos a la vez y una sola vez por prueba (112). */
 export async function adicionales(m, n) {
   const { d, a } = await abre(m); if (!a || d.cerrada || d.tirados || !Number.isInteger(n) || n < 1) return; if (!await a.gastarDados(n)) return;
-  const roll = new Roll(`${n}d6`); await roll.evaluate(); d.dados.push(...roll.dice[0].results.map(x => ({ v: x.result, mas: true }))); d.tirados = n; await completar(a, d); await repintar(m, d, { rolls: [...m.rolls, roll] });
+  const roll = new Roll(`${n}d${DADO}`); await roll.evaluate(); d.dados.push(...roll.dice[0].results.map(x => ({ v: x.result, mas: true }))); d.tirados = n; await completar(a, d); await repintar(m, d, { rolls: [...m.rolls, roll] });
   if (!d.opcionRepetir && !d.exito && ajuste("cerrarSolo")) await cerrar(m);
 }
 /** Repite resultados Abstergo por una carta. Se decide de una vez. */
 export async function repetir(m) {
-  const { d, a } = await abre(m); if (!a || d.cerrada || !d.opcionRepetir) return; const n = d.opcionRepetir, roll = new Roll(`${n}d6`); await roll.evaluate();
+  const { d, a } = await abre(m); if (!a || d.cerrada || !d.opcionRepetir) return; const n = d.opcionRepetir, roll = new Roll(`${n}d${DADO}`); await roll.evaluate();
   let i = 0; for (const x of d.dados) if (x.v === 1 && !x.fuera && i < n) { x.fuera = true; i++; } d.dados.push(...roll.dice[0].results.map(x => ({ v: x.result, rep: true }))); d.repetir = 0; await completar(a, d); await repintar(m, d, { rolls: [...m.rolls, roll] });
   if (!d.opcionDados && !d.exito && ajuste("cerrarSolo")) await cerrar(m);
 }

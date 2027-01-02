@@ -142,6 +142,7 @@
    "varios": "Quedan {n} huecos"
   },
   "Dado": {
+   "nombre": "Dado de enlaces",
    "gastado": "Dado gastado: pulsa para recuperarlo",
    "libre": "Dado disponible: pulsa para marcarlo gastado",
    "cerrado": "Nivel por alcanzar",

@@ -1,4 +1,4 @@
-import { ID, RUTA, CARAS, icono } from "./module/config.mjs";
+import { ID, RUTA, CARAS, DADO, icono } from "./module/config.mjs";
 import { configurarEstados } from "./module/compat.mjs";
 import { ACTORES, ITEMS } from "./module/datos.mjs";
 import { ACActor, ACItem } from "./module/documentos.mjs";
@@ -8,8 +8,12 @@ import { pedirPrueba, prepararMensaje, probar } from "./module/pruebas.mjs";
 import { atender, avisar, miPersonaje, t } from "./module/util.mjs";
 import { importar } from "./module/importar.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
+import { registrarDados } from "./module/dados.mjs";
 
 registrarSoporte({ id: ID, tipo: "system", titulo: "Assassin's Creed: El juego de rol", repo: "https://github.com/elfonochasis/foundryvtt_assasinscreed" });
+
+/** El dado de enlaces (96), «/r 6da»: con sus símbolos para toda la mesa, sin tocar los d6 normales de cada cual. */
+registrarDados({ id: ID, titulo: "Assassin's Creed", dados: [{ letra: DADO, nombre: "AC.Dado.nombre", ruta: `${RUTA}/assets/dados`, caras: CARAS.slice(1), textos: "AC.Cara", color: { fondo: "#12262f", tinta: "#ffffff" } }] });
 
 class MenuImportar extends foundry.applications.api.ApplicationV2 { async render() { importar(); return this; } }
 
@@ -42,5 +46,3 @@ Hooks.on("hotbarDrop", (_b, d, hueco) => {
   (async () => { const command = `game.assasinscreed.tirar("${d.uuid}", "${d.k}");`, m = game.macros.find(m => m.command === command && m.isOwner) ?? await Macro.implementation.create({ name: `${t(`Enfoque.${d.k}`)} · ${a.name}`, img: icono(d.k), type: "script", command }); await game.user.assignHotbarMacro(m, hueco); })(); return false;
 });
 Hooks.on("getSceneControlButtons", c => { const h = c.tokens?.tools; if (h && game.user.isGM) h.acPanel = { name: "acPanel", title: "AC.Panel.titulo", icon: "fa-solid fa-dna", order: 90, button: true, visible: true, onChange: () => abrirPanel() }; });
-/** Dice So Nice, si está instalado: caras con los símbolos del sistema. */
-Hooks.once("diceSoNiceReady", d => { d.addSystem({ id: ID, name: "Sistema de Enlaces" }, "default"); d.addDicePreset({ type: "d6", labels: CARAS.slice(1).map(k => `${RUTA}/assets/dados/${k}.webp`), system: ID }); });

@@ -3,6 +3,8 @@ export const ID = "assasinscreed", RUTA = `systems/${ID}`;
 export const ENFOQUES = ["accion", "sigilo", "ingenio", "social"];
 /** Cara del dado (96): 1 Abstergo, 2-5 enfoques, 6 Credo. */
 export const CARAS = ["", "abstergo", "accion", "sigilo", "ingenio", "social", "credo"];
+/** Letra del dado de enlaces en las fórmulas: 6da. */
+export const DADO = "a";
 export const ICONOS = { abstergo: "broken-pottery", accion: "fist", sigilo: "domino-mask", ingenio: "eye-target", social: "conversation", credo: "linked-rings" };
 export const icono = n => `${RUTA}/assets/iconos/${ICONOS[n] ?? n}.svg`;
 /** Niveles de sincronía, sangrado y EXP (110). */
